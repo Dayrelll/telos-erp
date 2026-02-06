@@ -1,0 +1,16 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#891
+    [34mall[39m: [
+      [34;4mApp\Models\User[39;24m {#6125
+        [34mid[39m: [35m1[39m,
+        [34mname[39m: "[32mDayrell[39m",
+        [34memail[39m: "[32mmatheusdayrelloj@gmail.com[39m",
+        [34memail_verified_at[39m: [36mnull[39m,
+        #[33mpassword[39m: "[32m$2y$12$0Gtl1Vcr5D7tTey3D770AO1QgWatdWfU6LY1l3MIKW5gEusOB2a6.[39m",
+        #[33mremember_token[39m: [36mnull[39m,
+        [34mcreated_at[39m: "[32m2026-02-05 21:06:45[39m",
+        [34mupdated_at[39m: "[32m2026-02-05 21:06:45[39m",
+        [34mrole[39m: "[32mvendedor[39m",
+      },
+    ],
+  }
+
