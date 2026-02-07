@@ -1,58 +1,48 @@
-version: "3.8"
-
 services:
   app:
+    image: telos-erp-app
+    container_name: telos_app
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: telos_app
+    working_dir: /var/www/html
     volumes:
-      - ./src:/var/www
-    working_dir: /var/www
+      - ./src:/var/www/html
     ports:
-    - "8000:8000"
+      - "8000:8000"
     command: php artisan serve --host=0.0.0.0 --port=8000
     depends_on:
       - mysql
       - redis
 
-    networks:
-      - telos-network
-  node: 
-    image: node:18 
-    working_dir: /var/www/html 
+  node:
+    image: node:18
+    container_name: telos_node
+    working_dir: /var/www/html
     volumes:
-    - .:/var/www/html
-    command: tail -f /dev/null
+      - ./src:/var/www/html
+    ports:
+      - "5173:5173"
+    command: npm run dev -- --host
+
   mysql:
     image: mysql:8.0
     container_name: telos_mysql
-    restart: unless-stopped
     environment:
-      MYSQL_DATABASE: telos
       MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: telos
     ports:
       - "3306:3306"
-    networks:
-      - telos-network
 
   redis:
     image: redis:alpine
     container_name: telos_redis
     ports:
       - "6379:6379"
-    networks:
-      - telos-network
 
   mailpit:
     image: axllent/mailpit
     container_name: telos_mailpit
     ports:
-      - "8025:8025"
       - "1025:1025"
-    networks:
-      - telos-network
-
-networks:
-  telos-network:
-    driver: bridge
+      - "8025:8025"
