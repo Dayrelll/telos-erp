@@ -33,6 +33,8 @@ services:
       MYSQL_DATABASE: telos
     ports:
       - "3306:3306"
+    volumes:
+    - mysql_data:/var/lib/mysql
 
   redis:
     image: redis:alpine
@@ -46,3 +48,5 @@ services:
     ports:
       - "1025:1025"
       - "8025:8025"
+volumes:
+  mysql_data:
