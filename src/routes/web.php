@@ -7,6 +7,8 @@ use Inertia\Inertia;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderImportController;
+use App\Http\Controllers\ReportController;
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -51,6 +53,13 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('products', ProductController::class)->except(['show', 'create', 'edit']);
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
     Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+
+    Route::post('/orders/import', [OrderImportController::class, 'store'])
+        ->middleware('auth')
+        ->name('orders.import');
+
+    Route::middleware(['auth', 'admin'])->post('/reports/daily', [ReportController::class, 'daily']);
+
 });
 
 /*
