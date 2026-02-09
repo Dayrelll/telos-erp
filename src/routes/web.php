@@ -4,6 +4,9 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\ProductController;
+
 
 Route::get('/', function () {
     return Inertia::render('Welcome', [
@@ -43,6 +46,8 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/admin', function () {
         return Inertia::render('Admin/Dashboard');
     })->name('admin.dashboard');
+    Route::resource('suppliers', SupplierController::class);
+    Route::resource('products', ProductController::class)->except(['show', 'create', 'edit']);
 });
 
 /*
