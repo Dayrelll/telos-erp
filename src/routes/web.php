@@ -19,9 +19,9 @@ Route::get('/', function () {
 | Dashboard (User)
 |--------------------------------------------------------------------------
 */
-Route::get('/dashboard', function () {
+Route::middleware(['auth'])->get('/dashboard', function () {
     return Inertia::render('Dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+})->name('dashboard');
 
 /*
 |--------------------------------------------------------------------------
@@ -36,15 +36,22 @@ Route::middleware('auth')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
-| Admin
+| Admin (via role middleware)
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth', 'role:admin'])->group(function () {
-
     Route::get('/admin', function () {
         return Inertia::render('Admin/Dashboard');
     })->name('admin.dashboard');
+});
 
+/*
+|--------------------------------------------------------------------------
+| Admin (via custom AdminMiddleware)
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth', 'admin'])->get('/admin-test', function () {
+    return 'Admin area OK';
 });
 
 require __DIR__.'/auth.php';
